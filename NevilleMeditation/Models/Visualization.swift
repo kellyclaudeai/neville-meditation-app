@@ -85,11 +85,16 @@ class Visualization {
     
     /// Validation
     var isValid: Bool {
-        !desire.isEmpty &&
-        !location.isEmpty &&
-        !action.isEmpty &&
+        !desire.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !location.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !action.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
         !emotionWords.isEmpty &&
-        !thoughtText.isEmpty
+        !thoughtText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        desire.count <= 500 &&
+        location.count <= 200 &&
+        action.count <= 500 &&
+        thoughtText.count <= 200 &&
+        emotionWords.count <= 20
     }
     
     /// Summary for UI

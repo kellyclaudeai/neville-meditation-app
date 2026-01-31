@@ -8,6 +8,20 @@ class AudioPlayerService: ObservableObject {
     
     @Published var isPlaying = false
     
+    init() {
+        configureAudioSession()
+    }
+    
+    private func configureAudioSession() {
+        do {
+            let audioSession = AVAudioSession.sharedInstance()
+            try audioSession.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            try audioSession.setActive(true)
+        } catch {
+            print("Failed to configure audio session: \(error)")
+        }
+    }
+    
     func playBackground(settings: AudioSettings) {
         // Try to play binaural beats (if file exists)
         if let binauralURL = Bundle.main.url(forResource: "binaural_theta", withExtension: "mp3") {

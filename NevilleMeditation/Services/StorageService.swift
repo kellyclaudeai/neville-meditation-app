@@ -1,6 +1,13 @@
 import Foundation
 import SwiftData
 
+enum StorageError: Error {
+    case saveFailed(Error)
+    case fetchFailed(Error)
+    case deleteFailed(Error)
+    case invalidData
+}
+
 @MainActor
 class StorageService {
     private let modelContext: ModelContext
@@ -12,8 +19,16 @@ class StorageService {
     // MARK: - Visualization Operations
     
     func saveVisualization(_ visualization: Visualization) throws {
-        modelContext.insert(visualization)
-        try modelContext.save()
+        guard visualization.isValid else {
+            throw StorageError.invalidData
+        }
+        
+        do {
+            modelContext.insert(visualization)
+            try modelContext.save()
+        } catch {
+            throw StorageError.saveFailed(error)
+        }
     }
     
     func updateVisualization(_ visualization: Visualization) throws {

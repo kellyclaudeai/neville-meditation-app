@@ -1,11 +1,27 @@
 import Foundation
 
 struct AudioSettings: Codable {
-    var binauralVolume: Float
-    var ambientVolume: Float
+    var binauralVolume: Float {
+        didSet {
+            binauralVolume = max(0, min(1.0, binauralVolume))
+        }
+    }
+    var ambientVolume: Float {
+        didSet {
+            ambientVolume = max(0, min(1.0, ambientVolume))
+        }
+    }
     var ambientSound: String // "ocean", "rain", "silence"
-    var loopCount: Int
-    var ttsRate: Float
+    var loopCount: Int {
+        didSet {
+            loopCount = max(1, min(10, loopCount))
+        }
+    }
+    var ttsRate: Float {
+        didSet {
+            ttsRate = max(0.1, min(1.0, ttsRate))
+        }
+    }
     
     static let `default` = AudioSettings(
         binauralVolume: 0.6,

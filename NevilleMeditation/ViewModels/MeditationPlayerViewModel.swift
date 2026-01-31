@@ -29,11 +29,11 @@ class MeditationPlayerViewModel: ObservableObject {
             // Load settings
             let settings = AudioSettings.load()
             
+            // Start observing engine updates BEFORE starting
+            observeEngine()
+            
             // Start engine
             await engine.start(visualization: visualization, settings: settings)
-            
-            // Update UI from engine
-            observeEngine()
             
             // When complete, update session and visualization
             if engine.phase == .complete {

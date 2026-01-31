@@ -15,6 +15,12 @@ class TextToSpeechService: NSObject, ObservableObject, AVSpeechSynthesizerDelega
     }
     
     func speak(_ text: String, rate: Float = 0.45, volume: Float = 1.0) async {
+        // Cancel any existing speech
+        if isSpeaking {
+            stop()
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        
         currentText = text
         
         await withCheckedContinuation { continuation in

@@ -13,6 +13,10 @@ class MeditationEngine: ObservableObject {
     private let script: ScriptGenerator
     
     private var isCancelled = false
+    private var isPaused = false
+    private var currentVisualization: Visualization?
+    private var currentSettings: AudioSettings?
+    private var currentLoop = 0
     
     enum MeditationPhase: Equatable {
         case notStarted
@@ -44,8 +48,12 @@ class MeditationEngine: ObservableObject {
     
     func start(visualization: Visualization, settings: AudioSettings) async {
         isCancelled = false
+        isPaused = false
         isRunning = true
         progress = 0.0
+        currentVisualization = visualization
+        currentSettings = settings
+        currentLoop = 0
         
         // 1. Generate full script
         let fullScript = script.generate(from: visualization)
@@ -113,13 +121,43 @@ class MeditationEngine: ObservableObject {
     }
     
     func pause() {
+        isPaused = true
         tts.stop()
         audio.pause()
     }
     
     func resume() {
+        guard isPaused, let viz = currentVisualization, let settings = currentSettings else {
+            return
+        }
+        
+        isPaused = false
         audio.resume()
-        // Note: TTS can't truly resume mid-utterance, would need re-architecting
+        
+        // Resume from current phase
+        Task {
+            await resumeFromCurrentPhase(visualization: viz, settings: settings)
+        }
+    }
+    
+    private func resumeFromCurrentPhase(visualization: Visualization, settings: AudioSettings) async {
+        let fullScript = script.generate(from: visualization)
+        
+        // Resume based on current phase
+        switch phase {
+        case .relaxation:
+            await tts.speak(fullScript.relaxation, rate: settings.ttsRate * 0.9)
+        case .transition:
+            await tts.speak(fullScript.transition, rate: settings.ttsRate)
+        case .visualization(let loop):
+            currentLoop = loop
+            let volume = calculateVolume(loop: loop, total: settings.loopCount)
+            await tts.speak(fullScript.visualization, rate: settings.ttsRate, volume: volume)
+        case .fadeOut:
+            await tts.speak(fullScript.closing, rate: settings.ttsRate * 0.9)
+        default:
+            break
+        }
     }
     
     private func calculateVolume(loop: Int, total: Int) -> Float {
