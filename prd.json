@@ -1,0 +1,248 @@
+{
+  "title": "Neville Goddard Visualization Meditation iOS App",
+  "description": "Build a complete iOS app that guides users through personalized SATS (State Akin To Sleep) meditations based on Neville Goddard's 'wish fulfilled' visualization technique. Users create custom scenes with sensory details, then experience guided meditations with TTS narration and binaural beats.",
+  "requirements": [
+    "iOS 17.0+ SwiftUI app",
+    "Multi-step scene builder form (desire, location, action, sensory details, emotions)",
+    "SwiftData persistence for visualizations",
+    "Script generator that converts scenes into first-person narration",
+    "Text-to-Speech meditation player with AVSpeechSynthesizer",
+    "Audio system with binaural beats and ambient sounds (placeholder audio files)",
+    "Meditation player UI with phase tracking",
+    "Library view to manage multiple visualizations",
+    "Settings screen with audio preferences",
+    "Daily notification reminders (optional)",
+    "Teaching content view with Neville's principles",
+    "Example visualizations pre-loaded"
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "description": "Create Xcode project structure: iOS App with SwiftUI, SwiftData, set deployment target iOS 17.0, bundle ID com.gauntlet.nevillemeditation",
+      "status": "pending",
+      "dependencies": []
+    },
+    {
+      "id": 2,
+      "description": "Create Visualization.swift model in Models/ folder with all properties (id, dates, desire, location, action, sensory details arrays, emotion arrays, thought, meta fields) using @Model for SwiftData",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 3,
+      "description": "Create MeditationSession.swift model for tracking practice sessions with id, visualizationId, dates, duration, completed flag",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 4,
+      "description": "Create AudioSettings.swift model for user preferences (binaural volume, ambient volume, ambient sound choice, loop count, TTS rate)",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 5,
+      "description": "Create ScriptGenerator.swift service in Services/ that converts Visualization to MeditationScript with relaxation, transition, visualization, and closing sections using natural first-person narration",
+      "status": "pending",
+      "dependencies": [2]
+    },
+    {
+      "id": 6,
+      "description": "Create TextToSpeechService.swift using AVSpeechSynthesizer with async/await, delegate pattern, configurable rate and volume, pause/stop functionality",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 7,
+      "description": "Create AudioPlayerService.swift for playing background audio (binaural beats + ambient sounds) with AVAudioPlayer, looping, volume control, fade out",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 8,
+      "description": "Create MeditationEngine.swift that orchestrates full meditation flow: relaxation phase, transition, visualization loops (3-5x with voice fade), closing, using TTS and Audio services",
+      "status": "pending",
+      "dependencies": [5, 6, 7]
+    },
+    {
+      "id": 9,
+      "description": "Create StorageService.swift wrapper for SwiftData CRUD operations on Visualization and MeditationSession models",
+      "status": "pending",
+      "dependencies": [2, 3]
+    },
+    {
+      "id": 10,
+      "description": "Create SceneBuilderViewModel.swift to manage multi-step form state with published properties for all visualization fields",
+      "status": "pending",
+      "dependencies": [2, 9]
+    },
+    {
+      "id": 11,
+      "description": "Create DesireInputView.swift - first step of scene builder with text field for desire, explanation text, next button",
+      "status": "pending",
+      "dependencies": [10]
+    },
+    {
+      "id": 12,
+      "description": "Create LocationInputView.swift - second step asking where user is when wish is fulfilled, with examples",
+      "status": "pending",
+      "dependencies": [10]
+    },
+    {
+      "id": 13,
+      "description": "Create ActionInputView.swift - third step asking what action implies success, with Neville's guidance on 'implies fulfilled'",
+      "status": "pending",
+      "dependencies": [10]
+    },
+    {
+      "id": 14,
+      "description": "Create SensoryDetailsView.swift - fourth step with expandable sections for Touch, Sight, Sound, Smell, Taste (each with dynamic list to add multiple details)",
+      "status": "pending",
+      "dependencies": [10]
+    },
+    {
+      "id": 15,
+      "description": "Create EmotionInputView.swift - fifth step for emotion words (relief, gratitude, joy, etc.) and inner thought/dialogue",
+      "status": "pending",
+      "dependencies": [10]
+    },
+    {
+      "id": 16,
+      "description": "Create ReviewView.swift - final step showing complete scene preview, generated script preview, save button",
+      "status": "pending",
+      "dependencies": [10, 5]
+    },
+    {
+      "id": 17,
+      "description": "Create SceneBuilderView.swift - main scene builder container with TabView for steps, progress indicator, back/next navigation, save functionality",
+      "status": "pending",
+      "dependencies": [11, 12, 13, 14, 15, 16]
+    },
+    {
+      "id": 18,
+      "description": "Create MeditationPlayerViewModel.swift to manage meditation state (phase, progress, current text) and control MeditationEngine",
+      "status": "pending",
+      "dependencies": [8]
+    },
+    {
+      "id": 19,
+      "description": "Create MeditationPlayerView.swift with gradient background (indigo to purple to black), phase label, narration text display, large play/pause button, progress bar, navigation hidden",
+      "status": "pending",
+      "dependencies": [18]
+    },
+    {
+      "id": 20,
+      "description": "Create VisualizationRow.swift component for library list showing scene summary, last practiced date, completion count, active indicator",
+      "status": "pending",
+      "dependencies": [2]
+    },
+    {
+      "id": 21,
+      "description": "Create LibraryView.swift with List of all visualizations using VisualizationRow, tap to navigate to detail/edit, swipe to delete, floating + button for new scene",
+      "status": "pending",
+      "dependencies": [20, 9]
+    },
+    {
+      "id": 22,
+      "description": "Create SettingsView.swift with sliders for audio volumes, picker for ambient sound choice, stepper for loop count, toggle for notifications",
+      "status": "pending",
+      "dependencies": [4]
+    },
+    {
+      "id": 23,
+      "description": "Create TeachingContentView.swift with List of lessons (What is SATS, Living in the End, Common Mistakes, Examples) using NavigationLink to detail pages",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 24,
+      "description": "Create lesson markdown files in Resources/Teaching/: intro.md (Neville overview), sats.md (SATS technique), mistakes.md (common errors), examples.md (transatlantic cruise, ladder, etc)",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 25,
+      "description": "Create LessonDetailView.swift that renders markdown content using Text with AttributedString or simple text parsing",
+      "status": "pending",
+      "dependencies": [24]
+    },
+    {
+      "id": 26,
+      "description": "Create ContentView.swift with TabView navigation: Library (home), Create (scene builder), Teach (lessons), Settings",
+      "status": "pending",
+      "dependencies": [21, 17, 23, 22]
+    },
+    {
+      "id": 27,
+      "description": "Create NevilleMeditationApp.swift main app file with @main, WindowGroup, SwiftData model container configured with Visualization and MeditationSession models",
+      "status": "pending",
+      "dependencies": [2, 3, 26]
+    },
+    {
+      "id": 28,
+      "description": "Add placeholder audio files to Resources/Audio/: binaural_theta.mp3 (silent 30s loop), ambient_ocean.mp3, ambient_rain.mp3, chime_end.mp3 - or create silent placeholder MP3s",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 29,
+      "description": "Add example Visualizations to app initialization: transatlantic cruise, moving to Austin - create in ModelContainer preview or first launch",
+      "status": "pending",
+      "dependencies": [27, 9]
+    },
+    {
+      "id": 30,
+      "description": "Test complete flow: Create scene -> Save -> Play meditation -> TTS narration works -> Audio plays -> Returns to library. Fix any runtime errors.",
+      "status": "pending",
+      "dependencies": [29]
+    },
+    {
+      "id": 31,
+      "description": "Add app icon (1024x1024) to Assets.xcassets - simple meditation/consciousness themed icon with deep blue/purple colors",
+      "status": "pending",
+      "dependencies": [1]
+    },
+    {
+      "id": 32,
+      "description": "Polish UI: Add proper spacing, padding, fonts (system with rounded design), colors matching meditation theme (indigo, purple, calm blues), dark mode support",
+      "status": "pending",
+      "dependencies": [26]
+    },
+    {
+      "id": 33,
+      "description": "Add error handling: Try-catch around TTS, audio loading, data persistence. User-friendly error messages in alerts.",
+      "status": "pending",
+      "dependencies": [30]
+    },
+    {
+      "id": 34,
+      "description": "Final testing: Build and run on iOS 17 simulator, test all user flows, verify data persistence across app restarts, test meditation playback with different scenes",
+      "status": "pending",
+      "dependencies": [33]
+    }
+  ],
+  "acceptance_criteria": [
+    "App builds and runs on iOS 17.0+ simulator without errors",
+    "Users can create visualizations with all required fields through multi-step form",
+    "Scene builder validates required fields before allowing save",
+    "Script generator produces natural first-person narration from visualization data",
+    "Meditation player plays full meditation sequence: relaxation, visualization loops, closing",
+    "TTS voice is clear and narrates generated script",
+    "Background audio (binaural beats + ambient) plays during meditation",
+    "Library view shows all saved visualizations with completion counts",
+    "Users can edit existing visualizations",
+    "Settings allow customization of audio preferences",
+    "Teaching content displays Neville's core principles",
+    "Example visualizations are pre-loaded on first launch",
+    "Data persists across app restarts using SwiftData",
+    "App has cohesive meditation-themed visual design",
+    "No crashes or critical bugs in core flows"
+  ],
+  "technical_notes": {
+    "framework": "SwiftUI for iOS 17.0+",
+    "persistence": "SwiftData (built into iOS 17)",
+    "audio": "AVFoundation (AVSpeechSynthesizer for TTS, AVAudioPlayer for background audio)",
+    "architecture": "MVVM with services layer",
+    "testing": "Manual testing in iOS simulator, focus on core user flows"
+  }
+}
